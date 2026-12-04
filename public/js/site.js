@@ -397,13 +397,18 @@
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
+  const markScroll = () => document.documentElement.classList.toggle('past-hero', scrollY > innerHeight * .9);
+  addEventListener('scroll', markScroll, { passive: true }); markScroll();
+
   function syncInstallUI() {
     const can = !isStandalone();
     $$('[data-install]').forEach((b) => (b.hidden = !can && !b.closest('#appBanner')));
     const narrow = matchMedia('(max-width: 760px)').matches;
     const banner = $('#appBanner');
     if (can && narrow && !lsGet('deva-app-banner-closed') && (installPrompt || isIOS || isAndroid || window.__DEMO_WA)) {
-      setTimeout(() => { banner.hidden = false; requestAnimationFrame(() => banner.classList.add('show')); }, 2500);
+      // Wait until the visitor has scrolled past the booking form, so the banner never covers it.
+      const reveal = () => { if (scrollY < innerHeight * 1.4) return; removeEventListener('scroll', reveal); banner.hidden = false; requestAnimationFrame(() => banner.classList.add('show')); };
+      addEventListener('scroll', reveal, { passive: true });
     } else banner.hidden = true;
   }
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; syncInstallUI(); });
@@ -454,9 +459,24 @@
   }
 
   // ---------------- News ----------------
+  // Posts without a photo get a cover drawn from the triangles of the Deva logo, unique to each article.
+  function triCover(p) {
+    let h = 2166136261; for (const ch of String(p.slug || p.title)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+    const tone = ['#9fd3ff', '#5fb6f2', '#ffffff', '#7fdcb0'];
+    let tris = '';
+    for (let i = 0; i < 26; i++) {
+      const t = i / 25, x = 40 + t * 330 + (rnd() - .5) * 60, y = 170 - t * 120 + (rnd() - .5) * 70;
+      const r = 4 + (1 - t) * 16 * rnd() + 3, a = rnd() * 360;
+      tris += `<polygon points="0,${-r} ${r * .87},${r * .5} ${-r * .87},${r * .5}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" fill="${tone[Math.floor(rnd() * tone.length)]}" opacity="${(.45 + rnd() * .55).toFixed(2)}"/>`;
+    }
+    const cat = String(p.category || '').toLowerCase().includes('tip') ? 'tip' : String(p.category || '').toLowerCase().includes('announce') ? 'news' : 'other';
+    return `<div class="post-cover gen c-${cat}" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">${tris}</svg></div>`;
+  }
+  const coverHtml = (p) => (p.cover_url ? `<div class="post-cover" style="background-image:url('${esc(p.cover_url)}')"></div>` : triCover(p));
   const postCard = (p) => `
       <article class="card post reveal" data-post="${esc(p.slug)}" tabindex="0">
-        <div class="post-cover" style="${p.cover_url ? `background-image:url('${esc(p.cover_url)}')` : ''}">${p.cover_url ? '' : icon('news', 34)}</div>
+        ${coverHtml(p)}
         <div class="post-body">
           <div class="post-meta">${p.pinned ? '<span class="tag pin">Pinned</span>' : ''}<span class="tag">${esc(p.category)}</span><span>${fmtDate(p.created_at.slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>
           <h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="read-more">Read article ${icon('arrowRight', 15)}</span>
@@ -469,7 +489,7 @@
     const c = e.target.closest('[data-post]'); if (!c) return;
     try {
       const p = await api('/api/public/posts/' + c.dataset.post);
-      $('#postBody').innerHTML = `${p.cover_url ? `<div class="post-cover" style="background-image:url('${esc(p.cover_url)}')"></div>` : ''}
+      $('#postBody').innerHTML = `${coverHtml(p)}
         <div class="pm-body"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${fmtDate(p.created_at.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
         <h2>${esc(p.title)}</h2><div class="pm-text">${esc(p.body)}</div></div>`;
       openOverlay('#postOverlay');

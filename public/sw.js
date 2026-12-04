@@ -2,7 +2,7 @@
    Pages: network first, falls back to the last copy, then to offline.html.
    Styles, scripts and images: served from cache instantly and refreshed in the background.
    API calls, uploads and the WhatsApp webhook are never cached. */
-const VERSION = 'deva-v1';
+const VERSION = 'deva-v2';
 const SHELL = ['./', 'offline.html', 'css/site.css', 'js/site.js', 'js/icons.js', 'img/deva-logo.png', 'img/deva-logo-light.png', 'img/deva-mark.png', 'icons/icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

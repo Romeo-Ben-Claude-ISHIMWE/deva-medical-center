@@ -855,3 +855,92 @@ html.is-app .nav { top: env(safe-area-inset-top, 0px); }
 html.is-app body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--brand-ink); z-index: 60; }
 .drawer-head { padding-top: max(18px, env(safe-area-inset-top, 0px)); }
 .drawer-body { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+
+/* ================= Polish (Dec 2026) =================
+   Type: Jost for headings (geometric, like the Deva logotype) + Source Sans 3 for reading
+   (humanist, open shapes, very legible at small sizes). Fonts are served from this site.
+   Colour: green is the only accent; logo blue is kept for the emergency number and the news covers. */
+@font-face { font-family: 'Jost'; src: url('/fonts/jost-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/jost-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/jost-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/jost-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+@font-face { font-family: 'Source Sans 3'; src: url('/fonts/source-sans-3-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url('/fonts/source-sans-3-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url('/fonts/source-sans-3-latin-600-normal.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url('/fonts/source-sans-3-latin-700-normal.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+
+:root {
+  --serif: 'Jost', 'Century Gothic', sans-serif;
+  --sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --accent: var(--brand);
+  --accent-soft: var(--brand-soft);
+  --logo-blue: #1a7fd6;
+  --bg: #f5f6f2;
+}
+body { font-size: 17px; line-height: 1.6; }
+.sl-eyebrow { text-transform: none; letter-spacing: .01em; font-size: 14px; }
+.footer h4 { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 17px; font-weight: 600; }
+h1, h2, h3, .stats b, .facts b, .how-step .n { font-family: var(--serif); }
+h1, h2 { font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+h3 { font-weight: 600; letter-spacing: -.005em; }
+h1 em, h2 em, .track-sec h2 em { font-style: normal; color: inherit; }
+.btn, .links, .see-all, .tabbar a, .tabbar button { font-family: var(--serif); font-weight: 600; letter-spacing: .005em; }
+.btn { font-size: 15.5px; }
+
+/* One accent: department icons all in brand green */
+.svc:nth-child(3n+2) .svc-ic, .svc:nth-child(3n+3) .svc-ic,
+.dept:nth-child(3n+2) .svc-ic, .dept:nth-child(3n+3) .svc-ic { background: var(--brand-soft); color: var(--brand); }
+.topbar .emerg b, .foot-emerg { color: #9fd3ff !important; }
+
+/* Section heads without labels */
+.sec-head { align-items: end; }
+.sec-head h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); }
+.sec-head > p.muted { max-width: 34ch; margin: 0; }
+
+/* How booking works: a real sequence, so numbers stay, in green and upright */
+.how-step .n { font-style: normal; font-weight: 600; color: var(--brand); font-size: 44px; margin-bottom: 14px; }
+
+/* Closing band: white button on green */
+.btn-light { background: #fff; color: var(--brand-ink); }
+.btn-light:hover { background: #e9f6ef; }
+
+/* News covers drawn from the logo triangles */
+.post-cover.gen { position: relative; overflow: hidden; background: #0d4f3a; }
+.post-cover.gen.c-tip { background: #0b3f5c; }
+.post-cover.gen.c-other { background: #233a33; }
+.post-cover.gen svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.post-cover.gen::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 0% 100%, rgba(255,255,255,.08), transparent 60%); }
+.post-modal .post-cover.gen { aspect-ratio: 16 / 6; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .section { padding: 56px 0; }
+  .sec-head { margin-bottom: 22px; gap: 6px; }
+  .sec-head h2 { font-size: 28px; }
+
+  /* WhatsApp bubble waits until the hero and booking form have scrolled away */
+  .wa-float { transition: opacity .25s, transform .25s; }
+  html:not(.past-hero) .wa-float { opacity: 0; transform: scale(.8); pointer-events: none; }
+
+  /* Departments: two compact columns instead of one long list */
+  .dept-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dept { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+  .dept .svc-ic { width: 40px; height: 40px; }
+  .dept-t b { font-size: 15px; }
+  .dept-go { display: none; }
+
+  /* Doctors and news: swipeable rows */
+  #homeDocs, #homeNews { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+  #homeDocs::-webkit-scrollbar, #homeNews::-webkit-scrollbar { display: none; }
+  #homeDocs > *, #homeNews > * { flex: 0 0 84%; scroll-snap-align: center; }
+
+  /* How booking works: compact rows */
+  .how-grid { gap: 10px; }
+  .how-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 18px; }
+  .how-step .n { font-size: 30px; margin: 0; grid-row: span 2; }
+  .how-step h3 { margin: 2px 0 2px; }
+}
+@media (max-width: 380px) { .dept-tiles { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }

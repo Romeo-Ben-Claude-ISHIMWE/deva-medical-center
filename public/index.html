@@ -13,9 +13,8 @@
   <title>Deva Medical Center — Book a doctor online or on WhatsApp</title>
   <meta name="description" content="Book appointments with specialists online or on WhatsApp, see doctors' schedules and track your visit in real time." />
   <link rel="icon" type="image/png" href="img/deva-mark.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body>
@@ -79,21 +78,21 @@
 
     <section class="section home-sec">
       <div class="wrap">
-        <div class="sec-head"><div><span class="kicker">Departments</span><h2>Specialist care, <em>all in one place.</em></h2></div><a class="see-all" href="#services">All departments <span data-icon="arrowRight" data-size="16"></span></a></div>
+        <div class="sec-head"><div><h2>Specialist care, <em>all in one place.</em></h2></div><a class="see-all" href="#services">All departments <span data-icon="arrowRight" data-size="16"></span></a></div>
         <div class="dept-tiles" id="homeDepts"></div>
       </div>
     </section>
 
     <section class="section home-sec alt">
       <div class="wrap">
-        <div class="sec-head"><div><span class="kicker">Our specialists</span><h2>Doctors who <em>take time</em> to listen.</h2></div><a class="see-all" href="#doctors">All doctors &amp; schedules <span data-icon="arrowRight" data-size="16"></span></a></div>
+        <div class="sec-head"><div><h2>Doctors who <em>take time</em> to listen.</h2></div><a class="see-all" href="#doctors">All doctors &amp; schedules <span data-icon="arrowRight" data-size="16"></span></a></div>
         <div class="doc-grid" id="homeDocs"></div>
       </div>
     </section>
 
     <section class="section home-sec home-sched" id="home-schedule">
       <div class="wrap">
-        <div class="sec-head"><div><span class="kicker">Weekly schedule</span><h2>When our doctors <em>see patients.</em></h2></div><p class="muted">Hours are kept up to date by the clinic. Tap a doctor to book.</p></div>
+        <div class="sec-head"><div><h2>When our doctors <em>see patients.</em></h2></div><p class="muted">Hours are kept up to date by the clinic. Tap a doctor to book.</p></div>
         <p class="swipe-hint">Swipe the table sideways to see every day →</p><div class="table-scroll"><table class="sched" data-sched></table></div>
       </div>
     </section>
@@ -101,7 +100,7 @@
     <!-- HOW -->
     <section class="section how">
       <div class="wrap">
-        <div class="sec-head center"><div><span class="kicker">How it works</span><h2>From booking to check-out <em>in three steps.</em></h2></div></div>
+        <div class="sec-head center"><div><h2>How booking works</h2></div></div>
         <div class="how-grid">
           <div class="how-step"><span class="n">01</span><h3>Pick a time</h3><p>Choose a service and doctor online or on WhatsApp — only free slots are shown.</p></div>
           <div class="how-step"><span class="n">02</span><h3>Get your reference</h3><p>You receive a booking reference instantly, on screen and on WhatsApp.</p></div>
@@ -112,7 +111,7 @@
 
     <section class="section home-sec">
       <div class="wrap">
-        <div class="sec-head"><div><span class="kicker">Health blog</span><h2>News and <em>health tips.</em></h2></div><a class="see-all" href="#news">All articles <span data-icon="arrowRight" data-size="16"></span></a></div>
+        <div class="sec-head"><div><h2>News and <em>health tips.</em></h2></div><a class="see-all" href="#news">All articles <span data-icon="arrowRight" data-size="16"></span></a></div>
         <div class="news-grid" id="homeNews"></div>
       </div>
     </section>
@@ -120,7 +119,7 @@
     <section class="cta-band">
       <div class="wrap cta-in">
         <div><h2>Need an appointment?</h2><p>Choose a time online, send us a WhatsApp message, or call reception.</p></div>
-        <div class="cta-actions"><button class="btn btn-accent btn-lg" data-book>Book online</button><a class="btn btn-lg cta-ghost wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a><a class="btn btn-lg cta-ghost" data-href-tel="phone"><span data-icon="phone"></span> <span data-s="phone"></span></a></div>
+        <div class="cta-actions"><button class="btn btn-light btn-lg" data-book>Book online</button><a class="btn btn-lg cta-ghost wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a><a class="btn btn-lg cta-ghost" data-href-tel="phone"><span data-icon="phone"></span> <span data-s="phone"></span></a></div>
       </div>
     </section>
     </div>
@@ -204,7 +203,7 @@
       </section>
       <section class="section schedule-sec" id="schedule">
         <div class="wrap">
-          <div class="sec-head"><div><span class="kicker">Weekly schedule</span><h2>When our doctors <em>see patients.</em></h2></div><p class="muted">Hours are kept up to date by the clinic. Tap a doctor to book.</p></div>
+          <div class="sec-head"><div><h2>When our doctors <em>see patients.</em></h2></div><p class="muted">Hours are kept up to date by the clinic. Tap a doctor to book.</p></div>
           <p class="swipe-hint">Swipe the table sideways to see every day →</p><div class="table-scroll"><table class="sched" id="schedTable" data-sched></table></div>
         </div>
       </section>
@@ -225,7 +224,6 @@
     <section class="section track-sec" id="track">
       <div class="wrap track-grid">
         <div>
-          <span class="kicker light">Track your booking</span>
           <h2>Where is my appointment <em>right now?</em></h2>
           <p class="big">Enter the reference you received and the phone number used to book. You'll see your status, queue position and full history.</p>
           <form class="track-form" id="trackForm">
