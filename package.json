@@ -1,5 +1,5 @@
 {
-  "name": "carepoint-hospital",
+  "name": "deva-medical-center",
   "version": "1.0.0",
   "description": "Hospital website with online & WhatsApp booking, patient tracking, staff portal and daily reports",
   "main": "server.js",
