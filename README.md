@@ -49,10 +49,10 @@ You can open `data/hospital.db` with any SQLite viewer, e.g. the free *DB Browse
 | Role | Email | Password |
 |---|---|---|
 | Super admin | superadmin@devamc.com | ChangeMe123! *(must be changed at first sign-in)* |
-| Admin (demo) | admin@devamc.com | Admin123! |
-| Receptionist (demo) | reception@devamc.com | Reception123! |
+| Admin (demo, local only) | admin@devamc.com | Admin123! *(must be changed at first sign-in)* |
+| Receptionist (demo, local only) | reception@devamc.com | Reception123! *(must be changed at first sign-in)* |
 
-Delete or disable the demo accounts in **Staff & access** before going live. Set `SEED_DEMO=0` before the first start to begin with an empty hospital (no demo doctors/services/posts/staff).
+The demo staff accounts are only created when running locally — they are never created on a live site (`NODE_ENV=production`, as on Render). On a live site, sign in as super admin and create real staff accounts in **Staff & access**. Set `SEED_DEMO=0` before the first start to begin with an empty hospital (no demo doctors/services/posts/staff).
 
 ## Roles & permissions
 

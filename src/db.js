@@ -278,10 +278,12 @@ function seed() {
     // A password chosen in the hosting settings is kept; the built-in default must be changed at first sign-in.
     db.prepare('INSERT INTO users(name,email,password_hash,role,permissions,must_change_password) VALUES(?,?,?,?,?,?)')
       .run('Super Admin', email, bcrypt.hashSync(pass, 10), 'superadmin', JSON.stringify(Object.keys(PERMISSIONS)), process.env.SUPERADMIN_PASSWORD ? 0 : 1);
-    if (process.env.SEED_DEMO !== '0') {
-      db.prepare('INSERT INTO users(name,email,password_hash,role,permissions) VALUES(?,?,?,?,?)')
+    // Demo staff accounts have publicly known passwords, so they are never created on a live (production) site,
+    // and even locally they must choose a new password at first sign-in.
+    if (process.env.SEED_DEMO !== '0' && process.env.NODE_ENV !== 'production') {
+      db.prepare('INSERT INTO users(name,email,password_hash,role,permissions,must_change_password) VALUES(?,?,?,?,?,1)')
         .run('Grace Uwase', 'admin@devamc.com', bcrypt.hashSync('Admin123!', 10), 'admin', JSON.stringify(ROLE_DEFAULTS.admin));
-      db.prepare('INSERT INTO users(name,email,password_hash,role,permissions) VALUES(?,?,?,?,?)')
+      db.prepare('INSERT INTO users(name,email,password_hash,role,permissions,must_change_password) VALUES(?,?,?,?,?,1)')
         .run('Eric Mugisha', 'reception@devamc.com', bcrypt.hashSync('Reception123!', 10), 'receptionist', JSON.stringify(ROLE_DEFAULTS.receptionist));
     }
     console.log(`\n  Super admin created → ${email}${process.env.SUPERADMIN_PASSWORD ? ' (password from settings)' : ` / ${pass}  (you will be asked to change it)`}\n`);
