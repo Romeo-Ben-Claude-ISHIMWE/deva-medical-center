@@ -4,3 +4,4 @@ uploads/
 .env
 mobile/node_modules/
 mobile/ios/App/Pods/
+*.log
