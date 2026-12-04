@@ -52,7 +52,12 @@ You can open `data/hospital.db` with any SQLite viewer, e.g. the free *DB Browse
 | Admin (demo, local only) | admin@devamc.com | Admin123! *(must be changed at first sign-in)* |
 | Receptionist (demo, local only) | reception@devamc.com | Reception123! *(must be changed at first sign-in)* |
 
-The demo staff accounts are only created when running locally — they are never created on a live site (`NODE_ENV=production`, as on Render). On a live site, sign in as super admin and create real staff accounts in **Staff & access**. Set `SEED_DEMO=0` before the first start to begin with an empty hospital (no demo doctors/services/posts/staff).
+The demo staff accounts are only created when running locally — they are never created on a live site (`NODE_ENV=production`, as on Render). On a live site, sign in as super admin and create real staff accounts in **Staff & access**.
+
+### Can't sign in? Reset the super admin password
+
+In Render → your service → **Environment**, set `SUPERADMIN_PASSWORD` to a new password (at least 8 characters) and add `RESET_SUPERADMIN` = `1`. Save (Render restarts the site), sign in as `superadmin@devamc.com` with the new password, then **delete `RESET_SUPERADMIN`** so the password is not reset again at the next restart. Running locally, put the same two lines in `.env` instead.
+ Set `SEED_DEMO=0` before the first start to begin with an empty hospital (no demo doctors/services/posts/staff).
 
 ## Roles & permissions
 

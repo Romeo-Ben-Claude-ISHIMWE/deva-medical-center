@@ -13,7 +13,7 @@ function publicUser(u) {
 
 const attempts = new Map();
 function login(email, password) {
-  const key = String(email).toLowerCase();
+  const key = String(email).trim().toLowerCase();
   const a = attempts.get(key) || { n: 0, until: 0 };
   if (a.until > Date.now()) { const e = new Error('Too many attempts. Try again in a few minutes.'); e.status = 429; throw e; }
   const u = db.prepare('SELECT * FROM users WHERE lower(email)=?').get(key);

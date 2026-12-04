@@ -354,4 +354,21 @@ function slugify(s) {
 
 seed();
 
+// Account recovery: set RESET_SUPERADMIN=1 together with SUPERADMIN_EMAIL and SUPERADMIN_PASSWORD
+// (e.g. in Render → Environment), restart once, sign in, then remove RESET_SUPERADMIN.
+// The super admin account is created if missing, re-enabled, and given that password.
+function resetSuperAdmin() {
+  if (process.env.RESET_SUPERADMIN !== '1') return;
+  const email = String(process.env.SUPERADMIN_EMAIL || 'superadmin@devamc.com').trim().toLowerCase();
+  const pass = process.env.SUPERADMIN_PASSWORD;
+  if (!pass || pass.length < 8) { console.log('\n  RESET_SUPERADMIN ignored: set SUPERADMIN_PASSWORD (at least 8 characters).\n'); return; }
+  const hash = bcrypt.hashSync(pass, 10);
+  const u = db.prepare('SELECT id FROM users WHERE lower(email)=?').get(email);
+  if (u) db.prepare(`UPDATE users SET password_hash=?, role='superadmin', active=1, must_change_password=0 WHERE id=?`).run(hash, u.id);
+  else db.prepare('INSERT INTO users(name,email,password_hash,role,permissions,must_change_password) VALUES(?,?,?,?,?,0)')
+    .run('Super Admin', email, hash, 'superadmin', JSON.stringify(Object.keys(PERMISSIONS)));
+  console.log(`\n  Super admin password reset for ${email}. Remove RESET_SUPERADMIN from the settings now.\n`);
+}
+resetSuperAdmin();
+
 module.exports = { db, tx, audit, PERMISSIONS, ROLE_DEFAULTS, DEFAULT_SETTINGS, getSetting, allSettings, setSetting, slugify };
